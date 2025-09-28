@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unité 2: Mon monde personnel et étudiant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        .speaker-icon {
+            cursor: pointer;
+            color: #3B82F6; /* blue-500 */
+            display: inline-block;
+            margin-left: 4px;
+            user-select: none; /* Prevents text selection on click */
+        }
+        .correct {
+            border-color: #16A34A !important; /* green-600 */
+            background-color: #F0FDF4; /* green-50 */
+        }
+        .incorrect {
+            border-color: #DC2626 !important; /* red-600 */
+            background-color: #FEF2F2; /* red-50 */
+        }
+        .hint {
+            color: #DC2626; /* red-600 */
+            font-size: 0.875rem;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-6 lg:p-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-800 mb-2">Unité 2: Mon monde personnel et étudiant</h1>
+            <p class="text-md text-gray-600">French 1 - University of California, Riverside</p>
+            <p class="text-sm text-gray-500">Instructor: Claire Nettleton, PhD</p>
+        </div>
+
+        <!-- Accent Copy Box -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-700 p-4 rounded-md mb-8" role="alert">
+            <p class="font-bold mb-2">Copy Accents:</p>
+            <div id="accent-box" class="flex flex-wrap gap-2">
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">à</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">â</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">ç</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">é</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">è</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">ê</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">î</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">ô</button>
+                <button class="accent-btn bg-white border border-blue-300 rounded-md px-3 py-1 text-lg hover:bg-blue-100">û</button>
+            </div>
+             <p id="copy-feedback" class="text-sm mt-2 text-green-600 opacity-0 transition-opacity duration-300">Accent copied!</p>
+        </div>
+
+        <!-- Objectives -->
+        <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Bienvenue à l'Unité 2 !</h2>
+            <h3 class="text-xl font-semibold text-gray-700 mb-3">Unit Objectives</h3>
+            <p class="mb-4">By the end of this unit, you will be able to:</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Describe your classroom and family</li>
+                <li>Discuss your classes, likes, and dislikes</li>
+                <li>Ask for and provide personal information (origin, spelling)</li>
+                <li>Tell the date, seasons, and time</li>
+                <li>Use key verbs like <em>avoir</em>, <em>aimer</em>, and <em>venir</em></li>
+                <li>Use possessive and descriptive adjectives correctly</li>
+                <li>Form plurals, including irregular ones</li>
+                <li>Ask questions in different ways</li>
+            </ul>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Table des Matières (Table of Contents)</h2>
+            <p class="mb-4">Click any link to jump to that section.</p>
+            <ul class="list-none space-y-2 text-blue-600 hover:text-blue-800">
+                <li><a href="#vocab-classroom" class="hover:underline">Vocabulary: In the Classroom</a></li>
+                <li><a href="#grammar-avoir" class="hover:underline">Grammar: <em>Il y a</em> & The Verb <em>Avoir</em></a></li>
+                <li><a href="#activity-1" class="hover:underline">Activity 1: What's in the Classroom?</a></li>
+                <li><a href="#activity-2" class="hover:underline">Activity 2: Practice with <em>Avoir</em></a></li>
+                <li><a href="#vocab-dates" class="hover:underline">Vocabulary: Dates, Seasons & Numbers (40-100+)</a></li>
+                <li><a href="#activity-3" class="hover:underline">Activity 3: Dates & Numbers</a></li>
+                <li><a href="#vocab-family" class="hover:underline">Vocabulary: Family</a></li>
+                <li><a href="#activity-4" class="hover:underline">Activity 4: Family Tree</a></li>
+                <li><a href="#grammar-possessive" class="hover:underline">Grammar: Possessive Adjectives</a></li>
+                <li><a href="#activity-5" class="hover:underline">Activity 5: My Family and My Things</a></li>
+                <li><a href="#vocab-courses" class="hover:underline">Vocabulary: Courses & Likes/Dislikes</a></li>
+                <li><a href="#grammar-aimer" class="hover:underline">Grammar: The Verb <em>Aimer</em> & -er Verbs</a></li>
+                <li><a href="#activity-6" class="hover:underline">Activity 6: What Do You Like?</a></li>
+                <li><a href="#grammar-adjectives" class="hover:underline">Grammar: Adjective Agreement & Irregular Plurals</a></li>
+                <li><a href="#activity-7" class="hover:underline">Activity 7: Descriptions</a></li>
+                <li><a href="#grammar-questions" class="hover:underline">Grammar: Asking Questions & The Verb <em>Venir</em></a></li>
+                <li><a href="#activity-8" class="hover:underline">Activity 8: Personal Questions</a></li>
+                <li><a href="#culture-point" class="hover:underline">Culture Point: La Famille en France</a></li>
+                <li><a href="#review" class="hover:underline">General Review</a></li>
+                <li><a href="#quiz" class="hover:underline">Final Mini-Quiz</a></li>
+                <li><a href="#homework" class="hover:underline">Homework Summary</a></li>
+            </ul>
+        </div>
+
+        <!-- Vocabulary: In the Classroom -->
+        <div id="vocab-classroom" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Vocabulaire: Dans la Salle de Classe</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="p-3">Français (French)</th>
+                            <th class="p-3">Traduction (Translation)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b"><td>un étudiant / une étudiante<span class="speaker-icon" data-speak="un étudiant, une étudiante">🔊</span></td><td>a student</td></tr>
+                        <tr class="border-b"><td>le professeur<span class="speaker-icon" data-speak="le professeur">🔊</span></td><td>the teacher</td></tr>
+                        <tr class="border-b"><td>un livre<span class="speaker-icon" data-speak="un livre">🔊</span></td><td>a book</td></tr>
+                        <tr class="border-b"><td>un cahier<span class="speaker-icon" data-speak="un cahier">🔊</span></td><td>a notebook</td></tr>
+                        <tr class="border-b"><td>un stylo<span class="speaker-icon" data-speak="un stylo">🔊</span></td><td>a pen</td></tr>
+                        <tr class="border-b"><td>une table<span class="speaker-icon" data-speak="une table">🔊</span></td><td>a table</td></tr>
+                        <tr class="border-b"><td>une chaise<span class="speaker-icon" data-speak="une chaise">🔊</span></td><td>a chair</td></tr>
+                        <tr class="border-b"><td>le tableau<span class="speaker-icon" data-speak="le tableau">🔊</span></td><td>the board</td></tr>
+                        <tr><td>une horloge<span class="speaker-icon" data-speak="une horloge">🔊</span></td><td>a clock</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Grammar: Il y a & Avoir -->
+        <div id="grammar-avoir" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Grammaire: <em>Il y a</em> et le verbe <em>Avoir</em></h2>
+            <h3 class="text-xl font-semibold mb-2">Il y a (There is/are)</h3>
+            <p class="mb-4">Use <strong>Il y a</strong> to state that something exists. In the negative, it becomes <strong>Il n'y a pas de</strong>.<br><em>Exemple: Il y a un livre. / Il n'y a pas de livre.</em></p>
+            <h3 class="text-xl font-semibold mb-2">Le verbe Avoir (To Have)</h3>
+            <p class="mb-4">Like <em>être</em>, the verb <em>avoir</em> is essential and irregular.</p>
+            <table class="w-full text-left">
+                <thead class="bg-gray-100">
+                    <tr><th class="p-3">Pronom Sujet</th><th class="p-3">Verbe Avoir</th><th class="p-3">Traduction</th></tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b"><td>Je (J')</td><td>ai<span class="speaker-icon" data-speak="j'ai">🔊</span></td><td>I have</td></tr>
+                    <tr class="border-b"><td>Tu</td><td>as<span class="speaker-icon" data-speak="tu as">🔊</span></td><td>You have (informal)</td></tr>
+                    <tr class="border-b"><td>Il / Elle / On</td><td>a<span class="speaker-icon" data-speak="il a">🔊</span></td><td>He / She / One has</td></tr>
+                    <tr class="border-b"><td>Nous</td><td>avons<span class="speaker-icon" data-speak="nous avons">🔊</span></td><td>We have</td></tr>
+                    <tr class="border-b"><td>Vous</td><td>avez<span class="speaker-icon" data-speak="vous avez">🔊</span></td><td>You have (formal/plural)</td></tr>
+                    <tr><td>Ils / Elles</td><td>ont<span class="speaker-icon" data-speak="ils ont">🔊</span></td><td>They have</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Activity 1 -->
+        <div id="activity-1" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 1: Qu'est-ce qu'il y a ?</h2>
+            <div id="activity-1-form" class="space-y-4">
+                <p>Translate the sentences into French.</p>
+                <div>
+                    <label class="block text-gray-700">In the classroom, there is a teacher.</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                    <p class="hint hidden"></p>
+                </div>
+                <div>
+                    <label class="block text-gray-700">There is a book on the table.</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                     <p class="hint hidden"></p>
+                </div>
+                <div>
+                    <label class="block text-gray-700">There are students.</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                     <p class="hint hidden"></p>
+                </div>
+                <button data-activity="1" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Activity 2 -->
+        <div id="activity-2" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 2: Pratique avec Avoir</h2>
+            <div id="activity-2-form" class="space-y-4">
+                <p>Complete the sentences with the correct form of <em>avoir</em>.</p>
+                <div><label class="block">1. J' <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> un cours de biologie.</label><p class="hint hidden"></p></div>
+                <div><label class="block">2. Elle <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> une grande famille.</label><p class="hint hidden"></p></div>
+                <div><label class="block">3. Nous <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> des amis sympathiques.</label><p class="hint hidden"></p></div>
+                <div><label class="block">4. Tu <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> un stylo?</label><p class="hint hidden"></p></div>
+                <div><label class="block">5. Marc et Paul, ils <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> vingt ans.</label><p class="hint hidden"></p></div>
+                <div><label class="block">6. Vous <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> des questions?</label><p class="hint hidden"></p></div>
+                <button data-activity="2" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Vocabulary: Dates, Seasons & Numbers -->
+        <div id="vocab-dates" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Vocabulaire: La Date, les Saisons et les Nombres (40-100)</h2>
+            <p><strong>Les Jours:</strong> lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche</p>
+            <p><strong>Les Mois:</strong> janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre</p>
+            <p><strong>Les Saisons:</strong> le printemps<span class="speaker-icon" data-speak="le printemps">🔊</span> (spring), l'été<span class="speaker-icon" data-speak="l'été">🔊</span> (summer), l'automne<span class="speaker-icon" data-speak="l'automne">🔊</span> (fall), l'hiver<span class="speaker-icon" data-speak="l'hiver">🔊</span> (winter) 🌷</p>
+            <p class="mt-4"><strong>Les Nombres:</strong></p>
+            <ul class="list-none grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2">
+                <li>40 quarante<span class="speaker-icon" data-speak="quarante">🔊</span></li>
+                <li>50 cinquante<span class="speaker-icon" data-speak="cinquante">🔊</span></li>
+                <li>60 soixante<span class="speaker-icon" data-speak="soixante">🔊</span></li>
+                <li>70 soixante-dix<span class="speaker-icon" data-speak="soixante-dix">🔊</span></li>
+                <li>80 quatre-vingts<span class="speaker-icon" data-speak="quatre-vingts">🔊</span></li>
+                <li>90 quatre-vingt-dix<span class="speaker-icon" data-speak="quatre-vingt-dix">🔊</span></li>
+                <li>100 cent<span class="speaker-icon" data-speak="cent">🔊</span></li>
+            </ul>
+        </div>
+        
+        <!-- Activity 3 -->
+        <div id="activity-3" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 3: Dates et Nombres</h2>
+            <div id="activity-3-form" class="space-y-4">
+                 <p>Write the answer in French words.</p>
+                <div>
+                    <label class="block text-gray-700">1. What is today's date? (e.g., C'est le vingt-sept septembre.)</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                    <p class="hint hidden"></p>
+                </div>
+                <div>
+                    <label class="block text-gray-700">2. Solve the problem: quarante + cinquante = ?</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                    <p class="hint hidden"></p>
+                </div>
+                <button data-activity="3" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Vocabulary: Family -->
+        <div id="vocab-family" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Vocabulaire: La Famille</h2>
+            <table class="w-full text-left">
+                 <thead class="bg-gray-100"><tr><th class="p-3">Français</th><th class="p-3">Anglais</th></tr></thead>
+                 <tbody>
+                    <tr class="border-b"><td>le père<span class="speaker-icon" data-speak="le père">🔊</span></td><td>father</td></tr>
+                    <tr class="border-b"><td>la mère<span class="speaker-icon" data-speak="la mère">🔊</span></td><td>mother</td></tr>
+                    <tr class="border-b"><td>les parents<span class="speaker-icon" data-speak="les parents">🔊</span></td><td>parents</td></tr>
+                    <tr class="border-b"><td>le frère<span class="speaker-icon" data-speak="le frère">🔊</span></td><td>brother</td></tr>
+                    <tr class="border-b"><td>la sœur<span class="speaker-icon" data-speak="la sœur">🔊</span></td><td>sister</td></tr>
+                    <tr class="border-b"><td>le grand-père<span class="speaker-icon" data-speak="le grand-père">🔊</span></td><td>grandfather</td></tr>
+                    <tr class="border-b"><td>mon oncle<span class="speaker-icon" data-speak="mon oncle">🔊</span></td><td>my uncle</td></tr>
+                    <tr class="border-b"><td>ma tante<span class="speaker-icon" data-speak="ma tante">🔊</span></td><td>my aunt</td></tr>
+                    <tr><td>mon cousin / ma cousine<span class="speaker-icon" data-speak="mon cousin, ma cousine">🔊</span></td><td>my cousin</td></tr>
+                 </tbody>
+            </table>
+        </div>
+
+        <!-- Activity 4 -->
+        <div id="activity-4" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 4: Mon arbre généalogique</h2>
+            <div id="activity-4-form" class="space-y-4">
+                <p>Fill in the blanks to describe the family relationships.</p>
+                <div><label class="block">Le père de mon père, c'est mon <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <div><label class="block">La sœur de ma mère, c'est ma <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <div><label class="block">Le fils de mes parents, c'est mon <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <button data-activity="4" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+        
+        <!-- Grammar: Possessive Adjectives -->
+        <div id="grammar-possessive" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Grammaire: Les Adjectifs Possessifs</h2>
+            <p class="mb-4">Possessive adjectives show ownership and must agree with the <strong>noun they describe</strong>.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100"><tr><th></th><th class="p-2">My</th><th class="p-2">Your (inf.)</th><th class="p-2">His/Her</th><th class="p-2">Our</th><th class="p-2">Your (for.)</th><th class="p-2">Their</th></tr></thead>
+                    <tbody>
+                        <tr class="border-b"><td class="font-bold p-2">Masculine</td><td>mon</td><td>ton</td><td>son</td><td>notre</td><td>votre</td><td>leur</td></tr>
+                        <tr class="border-b"><td class="font-bold p-2">Feminine</td><td>ma</td><td>ta</td><td>sa</td><td>notre</td><td>votre</td><td>leur</td></tr>
+                        <tr><td class="font-bold p-2">Plural</td><td>mes</td><td>tes</td><td>ses</td><td>nos</td><td>vos</td><td>leurs</td></tr>
+                    </tbody>
+                </table>
+            </div>
+             <p class="mt-4"><em>Exemple: C'est <strong>mon</strong> frère<span class="speaker-icon" data-speak="C'est mon frère.">🔊</span>. C'est <strong>ma</strong> sœur<span class="speaker-icon" data-speak="C'est ma sœur.">🔊</span>. Ce sont <strong>mes</strong> parents<span class="speaker-icon" data-speak="Ce sont mes parents.">🔊</span>.</em></p>
+        </div>
+
+        <!-- Activity 5 -->
+        <div id="activity-5" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 5: Ma Famille et Mes Choses</h2>
+            <div id="activity-5-form" class="space-y-4">
+                 <p>Complete the sentences with the correct possessive adjective.</p>
+                <div><label class="block">1. Tu as une sœur. C'est <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> sœur.</label><p class="hint hidden"></p></div>
+                <div><label class="block">2. J'ai des livres. Ce sont <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> livres.</label><p class="hint hidden"></p></div>
+                <div><label class="block">3. Il a un père. C'est <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> père.</label><p class="hint hidden"></p></div>
+                <button data-activity="5" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Vocabulary: Courses & Likes -->
+        <div id="vocab-courses" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Vocabulaire: Les Cours & Goûts Personnels</h2>
+            <p><strong>Les Cours (Classes):</strong> la biologie, l'histoire, les mathématiques, la chimie, la littérature</p>
+            <p class="mt-2"><strong>Goûts (Likes/Dislikes):</strong> la musique, le sport, les films, les vacances, la lecture, dessiner (to draw)</p>
+        </div>
+        
+        <!-- Grammar: Aimer & -er verbs -->
+        <div id="grammar-aimer" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Grammaire: Le verbe Aimer et les verbes en -er</h2>
+            <p class="mb-4"><strong>Aimer (to like/love)</strong> is a regular <strong>-er</strong> verb used to express preferences.<br><em>Exemple: J'aime la musique. J'aime dessiner.</em></p>
+            <h3 class="text-xl font-semibold mb-2">Conjugaison du verbe Aimer (to like/love)</h3>
+            <table class="w-full text-left mb-6">
+                <thead class="bg-gray-100"><tr><th class="p-3">Pronom Sujet</th><th class="p-3">Verbe Aimer</th></tr></thead>
+                <tbody>
+                    <tr class="border-b"><td>J' (I)</td><td>aime<span class="speaker-icon" data-speak="j'aime">🔊</span></td></tr>
+                    <tr class="border-b"><td>Tu (You)</td><td>aimes<span class="speaker-icon" data-speak="tu aimes">🔊</span></td></tr>
+                    <tr class="border-b"><td>Il / Elle / On (He/She/One)</td><td>aime<span class="speaker-icon" data-speak="il aime">🔊</span></td></tr>
+                    <tr class="border-b"><td>Nous (We)</td><td>aimons<span class="speaker-icon" data-speak="nous aimons">🔊</span></td></tr>
+                    <tr class="border-b"><td>Vous (You)</td><td>aimez<span class="speaker-icon" data-speak="vous aimez">🔊</span></td></tr>
+                    <tr><td>Ils / Elles (They)</td><td>aiment<span class="speaker-icon" data-speak="ils aiment">🔊</span></td></tr>
+                </tbody>
+            </table>
+            <h3 class="text-xl font-semibold mb-2">Autres verbes courants en -er (Other common -er verbs)</h3>
+            <ul class="list-disc list-inside space-y-1">
+                <li>parler (to speak)</li>
+                <li>étudier (to study)</li>
+                <li>habiter (to live)</li>
+                <li>regarder (to watch)</li>
+                <li>écouter (to listen)</li>
+                <li>travailler (to work)</li>
+            </ul>
+        </div>
+        
+        <!-- Activity 6 -->
+        <div id="activity-6" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 6: Qu'est-ce que tu aimes ?</h2>
+            <div id="activity-6-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700">A. Make the sentence negative.</label>
+                    <p>J'aime les examens. -> Je <input type="text" class="border border-gray-300 rounded-md p-1 w-16"> aime <input type="text" class="border border-gray-300 rounded-md p-1 w-16"> les examens.</p>
+                    <p class="hint hidden"></p>
+                </div>
+                 <div>
+                    <label class="block text-gray-700">B. Conjugate the verb in parentheses.</label>
+                    <p>Nous (étudier) la chimie. -> Nous <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> la chimie.</p>
+                    <p class="hint hidden"></p>
+                </div>
+                <button data-activity="6" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Grammar: Adjective Agreement -->
+        <div id="grammar-adjectives" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Grammaire: Accord des Adjectifs et Pluriels Irréguliers</h2>
+            <h3 class="text-xl font-semibold mb-2">Adjective Agreement</h3>
+            <p class="mb-4">Adjectives must agree in gender and number with the noun they modify.<br><em>Exemple: le garçon intelligent -> la fille intelligent<strong>e</strong> -> les garçons intelligent<strong>s</strong> -> les filles intelligent<strong>es</strong></em></p>
+            <h3 class="text-xl font-semibold mb-2">Irregular Plurals</h3>
+            <p>Most nouns/adjectives add <strong>-s</strong> for the plural. Some are irregular.</p>
+            <ul class="list-disc list-inside space-y-1">
+                <li>Nouns ending in <strong>-al</strong> change to <strong>-aux</strong>. <em>Exemple: un journ<strong>al</strong> -> des journ<strong>aux</strong></em></li>
+                <li>Nouns ending in <strong>-eau</strong> add <strong>-x</strong>. <em>Exemple: un bur<strong>eau</strong> -> des bur<strong>eaux</strong></em></li>
+            </ul>
+        </div>
+        
+        <!-- Activity 7 -->
+        <div id="activity-7" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 7: Descriptions</h2>
+            <div id="activity-7-form" class="space-y-4">
+                <p>Make the adjective agree with the noun.</p>
+                <div><label class="block">1. La fille est (intelligent). -> La fille est <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <div><label class="block">2. Les cours sont (intéressant). -> Les cours sont <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <div><label class="block">3. J'ai des journaux (original). -> J'ai des journaux <input type="text" class="border border-gray-300 rounded-md p-1 w-32">.</label><p class="hint hidden"></p></div>
+                <button data-activity="7" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Grammar: Questions & Venir -->
+        <div id="grammar-questions" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Grammaire: Poser des Questions et le verbe Venir</h2>
+            <h3 class="text-xl font-semibold mb-2">Asking Questions</h3>
+            <ol class="list-decimal list-inside space-y-1 mb-4">
+                <li><strong>Intonation:</strong> Raise your voice at the end. <em>Tu aimes le sport?</em></li>
+                <li><strong>Est-ce que:</strong> Add "Est-ce que" to the beginning. <em>Est-ce que tu aimes le sport?</em></li>
+                <li><strong>Inversion:</strong> Invert the subject pronoun and verb. <em>Aimes-tu le sport?</em></li>
+            </ol>
+            <h3 class="text-xl font-semibold mb-2">Le verbe Venir (To come from)</h3>
+            <p><em>Venir</em> is an irregular verb used to state your origin.<br>je <strong>viens</strong> / tu <strong>viens</strong> / il <strong>vient</strong> / nous <strong>venons</strong> / vous <strong>venez</strong> / ils <strong>viennent</strong><br><em>Exemple: Je viens de Californie.</em></p>
+        </div>
+
+        <!-- Activity 8 -->
+        <div id="activity-8" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Activité 8: Questions Personnelles</h2>
+             <div class="space-y-4">
+                 <p>Answer the questions about yourself.</p>
+                <div>
+                    <label class="block text-gray-700">D'où viens-tu? (Where do you come from?)</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                </div>
+                <div>
+                    <label class="block text-gray-700">Comment ça s'écrit? (How is your name spelled? Use the French alphabet.)</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                </div>
+                <div>
+                    <label class="block text-gray-700">Quelle heure est-il? (What time is it?)</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1">
+                </div>
+                <button data-activity="8" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Culture Point -->
+        <div id="culture-point" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Point Culture: La Famille en France</h2>
+            <p>In France, the concept of family is very important and often includes extended family members (<em>la famille élargie</em>). Sunday lunch is a common tradition where families gather for a large, multi-course meal that can last for hours. There's a strong emphasis on family solidarity and support across generations.</p>
+        </div>
+        
+        <!-- General Review -->
+        <div id="review" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Révision Générale (General Review)</h2>
+            <p class="mb-4">Check your knowledge. Can you do the following?</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                <li>Describe your family using <em>mon, ma, mes</em>?</li>
+                <li>Conjugate the verbs <em>avoir</em> and <em>aimer</em>?</li>
+                <li>Say what there is in a classroom using <em>il y a</em>?</li>
+                <li>Make "l'étudiant sérieux" plural?</li>
+                <li>Ask "Do you have a book?" in three different ways?</li>
+                <li>State where you come from using <em>venir</em>?</li>
+            </ul>
+        </div>
+
+        <!-- Mini-Quiz -->
+        <div id="quiz" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Mini-Quiz Final</h2>
+            <div id="quiz-form" class="space-y-4">
+                <div><label>1. Conjugate "avoir" for "ils". <input type="text" class="border border-gray-300 rounded-md p-1 w-24"></label><p class="hint hidden"></p></div>
+                <div><label>2. What is the correct possessive adjective? "C'est la sœur de Marc. C'est <input type="text" class="border border-gray-300 rounded-md p-1 w-24"> sœur."</label><p class="hint hidden"></p></div>
+                <div><label>3. Make this sentence plural: "Le cours est original." <input type="text" class="w-full border border-gray-300 rounded-md p-2 mt-1"></label><p class="hint hidden"></p></div>
+                <button data-activity="quiz" class="activity-btn bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700">Check Answers</button>
+            </div>
+        </div>
+
+        <!-- Homework -->
+        <div id="homework" class="bg-white p-6 md:p-8 rounded-lg shadow-lg mb-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4">Homework Completion Summary</h2>
+            <p class="mb-4">After successfully completing all the activities, click the button below to generate a summary. Copy the text from the box and send it to your teacher.</p>
+            <button id="generate-summary" class="bg-green-600 text-white rounded-md py-2 px-4 hover:bg-green-700">Generate Summary</button>
+            <div id="summary-container" class="mt-4 hidden">
+                <textarea id="summary-text" class="w-full h-32 border border-gray-300 rounded-md p-2" readonly></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Accent Copier ---
+        const accentBox = document.getElementById('accent-box');
+        const copyFeedback = document.getElementById('copy-feedback');
+        accentBox.addEventListener('click', function(e) {
+            if (e.target.classList.contains('accent-btn')) {
+                const accent = e.target.textContent;
+                navigator.clipboard.writeText(accent).then(() => {
+                    copyFeedback.classList.remove('opacity-0');
+                    setTimeout(() => { copyFeedback.classList.add('opacity-0'); }, 1500);
+                }).catch(err => { console.error('Failed to copy accent: ', err); });
+            }
+        });
+        
+        // --- Text-to-Speech ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any previous speech to prevent overlap
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'fr-FR';
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        document.body.addEventListener('click', function(e) {
+            if (e.target.classList.contains('speaker-icon')) {
+                const textToSpeak = e.target.dataset.speak;
+                if (textToSpeak) {
+                    speak(textToSpeak);
+                }
+            }
+        });
+        
+        // --- Interactive Exercises ---
+        const activityAnswers = {
+            '1': [
+                'dans la salle de classe il y a un professeur', 
+                'il y a un livre sur la table',
+                'il y a des étudiants'
+            ],
+            '2': ['ai', 'a', 'avons', 'as', 'ont', 'avez'],
+            '3': [null, ['quatre-vingt-dix', 'quatre vingt dix']], // null for open-ended, array for multiple correct answers
+            '4': ['grand-père', 'tante', 'frère'],
+            '5': ['ta', 'mes', 'son'],
+            '6': {
+                'negation': [['ne', "n'"], 'pas'],
+                'conjugation': ['étudions']
+            },
+            '7': ['intelligente', 'intéressants', 'originaux'],
+            '8': [null, null, null], // All open-ended
+            'quiz': ['ont', 'sa', 'les cours sont originaux']
+        };
+
+        function checkGenericActivity(activityId) {
+            const form = document.getElementById(`activity-${activityId}-form`) || document.getElementById(`quiz-form`);
+            const inputs = form.querySelectorAll('input');
+            const answers = activityAnswers[activityId];
+
+            inputs.forEach((input, index) => {
+                const container = input.closest('div');
+                const hintEl = container.querySelector('.hint');
+                if (!hintEl) return;
+
+                const userAnswer = input.value.trim().toLowerCase().replace(/[.,]/g, '');
+                let correctAnswer = answers[index];
+                
+                input.classList.remove('correct', 'incorrect');
+                hintEl.classList.add('hidden');
+
+                if (correctAnswer === null) { 
+                    if(userAnswer !== '') input.classList.add('correct');
+                    return;
+                }
+
+                let isCorrect = false;
+                if (Array.isArray(correctAnswer)) {
+                    if (correctAnswer.map(a => a.toLowerCase()).includes(userAnswer)) {
+                        isCorrect = true;
+                    }
+                     // For display in hint, pick the first option
+                    correctAnswer = correctAnswer[0];
+                } else if (userAnswer === correctAnswer.toLowerCase()) {
+                    isCorrect = true;
+                }
+
+                if (isCorrect) {
+                    input.classList.add('correct');
+                } else {
+                    input.classList.add('incorrect');
+                    hintEl.textContent = `Réponse correcte : ${correctAnswer}`;
+                    hintEl.classList.remove('hidden');
+                }
+            });
+        }
+        
+        function checkActivity6() {
+            const form = document.getElementById('activity-6-form');
+            // Part A
+            const negContainer = form.querySelector('div:first-child');
+            const negInputs = negContainer.querySelectorAll('input');
+            const negAnswers = activityAnswers['6'].negation;
+            const negHint = negContainer.querySelector('.hint');
+            let allNegCorrect = true;
+            
+            negInputs.forEach((input, index) => {
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswers = negAnswers[index];
+                let isCorrect = false;
+                
+                input.classList.remove('correct', 'incorrect');
+
+                if (Array.isArray(correctAnswers)) {
+                    if (correctAnswers.map(a => a.toLowerCase()).includes(userAnswer)) {
+                        isCorrect = true;
+                    }
+                } else if (userAnswer === correctAnswers.toLowerCase()) {
+                    isCorrect = true;
+                }
+
+                if (isCorrect) {
+                    input.classList.add('correct');
+                } else {
+                    input.classList.add('incorrect');
+                    allNegCorrect = false;
+                }
+            });
+
+            negHint.classList.toggle('hidden', allNegCorrect);
+            if (!allNegCorrect) negHint.textContent = `Réponse correcte : Je n'aime pas...`;
+
+            // Part B
+            const conjContainer = form.querySelector('div:last-child');
+            const conjInput = conjContainer.querySelector('input');
+            const conjAnswer = activityAnswers['6'].conjugation[0];
+            const conjHint = conjContainer.querySelector('.hint');
+            conjInput.classList.remove('correct', 'incorrect');
+            if (conjInput.value.trim().toLowerCase() === conjAnswer.toLowerCase()) {
+                conjInput.classList.add('correct');
+                conjHint.classList.add('hidden');
+            } else {
+                conjInput.classList.add('incorrect');
+                conjHint.textContent = `Réponse correcte : étudions`;
+                conjHint.classList.remove('hidden');
+            }
+        }
+
+
+        document.querySelectorAll('.activity-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const activityId = button.dataset.activity;
+                if (activityId === '6') {
+                    checkActivity6();
+                } else if (activityId === '8') {
+                     alert('Merci pour vos réponses personnelles !');
+                } else {
+                    checkGenericActivity(activityId);
+                }
+            });
+        });
+
+
+        // --- Homework Summary Generator ---
+        const generateBtn = document.getElementById('generate-summary');
+        const summaryContainer = document.getElementById('summary-container');
+        const summaryText = document.getElementById('summary-text');
+
+        generateBtn.addEventListener('click', () => {
+            const date = new Date();
+            const summary = `
+Student Name: [Your Name Here]
+Course: French 1
+Unit: Unité 2 - Mon monde personnel et étudiant
+Date of Completion: ${date.toLocaleDateString()}
+
+I have completed all the activities and reviewed the materials for Unité 2. I have practiced vocabulary for the classroom and family, and grammar points including the verbs avoir, aimer, and venir, as well as possessive and descriptive adjectives.
+            `.trim();
+            
+            summaryText.value = summary;
+            summaryContainer.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
+
